@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informativo do Leite — Qualileite</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2d9e5f;
+    --verde-neon: #4ade80;
+    --creme: #f5f0e8;
+    --amarelo: #f0b429;
+    --laranja: #e07c00;
+    --bg: #0f2318;
+    --card: #152b1e;
+    --card2: #1c3826;
+    --bege: #fdf8f0;
+    --texto: #1a1a1a;
+    --texto2: #444;
+    --borda: #e0d8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ─── MODO CLARO: o informativo é lido em fundo claro, como revista ─── */
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bege);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* TOPO EDITORIAL */
+  .masthead {
+    background: var(--verde);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  .masthead-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 800;
+    color: var(--verde-neon); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .masthead-meta {
+    font-size: 11px; color: rgba(245,240,232,0.5);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  .masthead-edicao {
+    font-size: 11px; font-weight: 600;
+    color: var(--verde-neon);
+    background: rgba(74,222,128,0.12);
+    border: 1px solid rgba(74,222,128,0.25);
+    padding: 3px 12px; border-radius: 20px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  /* HERO DO ARTIGO */
+  .hero {
+    background: linear-gradient(135deg, #0d3d20 0%, #1a6b3c 60%, #0f5030 100%);
+    padding: 56px 24px 48px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--amarelo); color: #3a2500;
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; padding: 4px 14px; border-radius: 3px;
+    margin-bottom: 20px; position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 800; line-height: 1.1;
+    color: #fff; max-width: 720px; margin: 0 auto 16px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.65);
+    max-width: 560px; margin: 0 auto 28px; line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+
+  .hero-data {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); position: relative; z-index: 1;
+  }
+
+  /* LAYOUT PRINCIPAL */
+  .page-wrap {
+    max-width: 860px; margin: 0 auto; padding: 0 20px 80px;
+  }
+
+  /* PRÉVIA DO ARTIGO (visível a todos) */
+  .preview-section {
+    padding: 40px 0 0;
+  }
+
+  .section-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--verde);
+    border-left: 3px solid var(--verde-claro);
+    padding-left: 10px; margin-bottom: 20px; display: block;
+  }
+
+  .preview-text p {
+    font-size: 1.05rem; line-height: 1.8;
+    color: var(--texto2); margin-bottom: 18px;
+  }
+
+  .preview-text p strong { color: var(--texto); }
+
+  .preview-text p.lead {
+    font-size: 1.15rem; color: var(--texto);
+    font-weight: 400; border-left: 3px solid var(--verde-claro);
+    padding-left: 16px; margin-bottom: 24px;
+  }
+
+  /* BLUR GATE — efeito de corte visual */
+  .blur-gate {
+    position: relative; overflow: hidden;
+    max-height: 120px;
+  }
+
+  .blur-gate p {
+    font-size: 1.05rem; line-height: 1.8;
+    color: var(--texto2); margin-bottom: 18px;
+    filter: blur(5px); user-select: none; pointer-events: none;
+  }
+
+  .blur-gate::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(253,248,240,0) 0%, rgba(253,248,240,0.6) 40%, rgba(253,248,240,1) 100%);
+    pointer-events: none;
+  }
+
+  /* PORTÃO DE CAPTURA */
+  .gate {
+    background: #fff;
+    border: 1.5px solid var(--borda);
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin: 0 0 40px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .gate-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+  .gate h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem; font-weight: 800;
+    color: var(--texto); margin-bottom: 8px;
+  }
+
+  .gate p {
+    font-size: 0.95rem; color: var(--texto2);
+    margin-bottom: 24px; line-height: 1.6;
+  }
+
+  .gate-form {
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 420px; margin: 0 auto;
+  }
+
+  .gate-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid var(--borda);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--bege);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .gate-form input:focus { border-color: var(--verde-claro); }
+
+  .gate-form input::placeholder { color: #aaa; }
+
+  .btn-liberar {
+    width: 100%;
+    padding: 15px;
+    background: var(--verde);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-liberar:hover { background: var(--verde-claro); transform: translateY(-1px); }
+  .btn-liberar:active { transform: translateY(0); }
+
+  .gate-lgpd {
+    font-size: 11px; color: #aaa; margin-top: 12px; line-height: 1.5;
+  }
+
+  /* ARTIGO COMPLETO (oculto até preenchimento) */
+  #artigo-completo {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .article-body { padding: 8px 0 40px; }
+
+  .article-body h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 800;
+    color: var(--verde); margin: 36px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .article-body p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--texto2); margin-bottom: 18px;
+  }
+
+  .article-body p strong { color: var(--texto); }
+
+  .article-body ul, .article-body ol {
+    margin: 0 0 18px 20px;
+  }
+
+  .article-body li {
+    font-size: 1.02rem; line-height: 1.8;
+    color: var(--texto2); margin-bottom: 8px;
+  }
+
+  /* BOX DESTAQUE */
+  .box-destaque {
+    background: #f0faf4;
+    border-left: 4px solid var(--verde-claro);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+
+  .box-destaque .box-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--verde);
+    margin-bottom: 10px; display: block;
+  }
+
+  .box-destaque p {
+    font-size: 0.98rem; color: #2a5a3a; margin-bottom: 10px;
+  }
+
+  .box-destaque p:last-child { margin-bottom: 0; }
+
+  /* BOX ATENÇÃO */
+  .box-atencao {
+    background: #fffbeb;
+    border-left: 4px solid var(--amarelo);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+
+  .box-atencao .box-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: #a06c00;
+    margin-bottom: 10px; display: block;
+  }
+
+  .box-atencao p { font-size: 0.98rem; color: #6b4c00; margin-bottom: 10px; }
+  .box-atencao p:last-child { margin-bottom: 0; }
+
+  /* SEÇÃO "O QUE FAZER ESTA SEMANA" */
+  .acoes-box {
+    background: var(--verde);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 36px 0;
+  }
+
+  .acoes-box .acoes-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--verde-neon);
+    margin-bottom: 18px; display: block;
+  }
+
+  .acoes-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 800; color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .acao-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .acao-num {
+    width: 32px; height: 32px; min-width: 32px;
+    background: var(--verde-neon); color: var(--bg);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem;
+  }
+
+  .acao-texto {
+    font-size: 0.98rem; color: rgba(245,240,232,0.85);
+    line-height: 1.65; padding-top: 5px;
+  }
+
+  .acao-texto strong { color: #fff; }
+
+  /* PULO DO GATO */
+  .pulo-gato {
+    background: #1a1a2e;
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 36px 0;
+  }
+
+  .pulo-gato .pg-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 4px;
+    text-transform: uppercase; color: #a78bfa;
+    margin-bottom: 12px; display: block;
+  }
+
+  .pulo-gato p { font-size: 0.98rem; color: rgba(245,240,232,0.75); line-height: 1.75; }
+  .pulo-gato p strong { color: #fff; }
+
+  /* PRÓXIMA EDIÇÃO */
+  .proxima {
+    background: #fff;
+    border: 1.5px solid var(--borda);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 36px 0;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+
+  .proxima-icon { font-size: 2rem; }
+
+  .proxima-texto { flex: 1; }
+
+  .proxima-texto .p-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: #aaa; display: block; margin-bottom: 6px;
+  }
+
+  .proxima-texto strong { font-size: 1rem; color: var(--texto); }
+
+  .proxima-texto p { font-size: 0.9rem; color: var(--texto2); margin-top: 4px; }
+
+  /* MENSAGEM WPP */
+  .wpp-notif {
+    background: #e8f9ef;
+    border: 1.5px solid #a7f3c2;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 36px 0;
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+
+  .wpp-notif-icon { font-size: 2rem; flex-shrink: 0; }
+
+  .wpp-notif-texto h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 800; color: #1a5e32; margin-bottom: 6px;
+  }
+
+  .wpp-notif-texto p { font-size: 0.92rem; color: #2d7a48; line-height: 1.6; }
+
+  .btn-wpp {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 14px;
+    background: #25d366; color: #fff;
+    padding: 11px 22px; border-radius: 8px;
+    font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800;
+    text-decoration: none; transition: background 0.2s;
+  }
+
+  .btn-wpp:hover { background: #1db954; }
+
+  /* MENSAGEM DE SUCESSO após formulário */
+  #msg-sucesso {
+    display: none;
+    background: #e8f9ef;
+    border: 1.5px solid #a7f3c2;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  #msg-sucesso p { font-size: 0.95rem; color: #1a5e32; line-height: 1.6; }
+
+  /* EDIÇÕES ANTERIORES */
+  .edicoes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+    gap: 16px; margin-bottom: 60px;
+  }
+
+  .edicao-card {
+    background: #fff;
+    border: 1.5px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .edicao-card:hover { border-color: var(--verde-claro); transform: translateY(-2px); }
+
+  .edicao-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px; font-weight: 800; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--verde);
+    margin-bottom: 10px; display: block;
+  }
+
+  .edicao-titulo {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--texto); line-height: 1.4; margin-bottom: 10px;
+  }
+
+  .edicao-data { font-size: 11px; color: #aaa; }
+
+  .edicao-lock {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; color: var(--verde); font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* SEPARADOR */
+  .sep {
+    border: none; border-top: 1.5px solid var(--borda);
+    margin: 48px 0;
+  }
+
+  .section-titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 800; color: var(--texto);
+    margin-bottom: 20px;
+  }
+
+  /* RODAPÉ */
+  footer {
+    background: var(--verde);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+    color: var(--verde-neon); letter-spacing: 2px; margin-bottom: 8px;
+  }
+
+  footer p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+
+  @media(max-width:600px){
+    .gate { padding: 28px 20px; }
+    .acoes-box { padding: 24px 20px; }
+    .pulo-gato { padding: 22px 20px; }
+    .wpp-notif { flex-direction: column; gap: 12px; }
+    .proxima { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── MASTHEAD ─── -->
+<div class="masthead">
+  <div class="masthead-logo">⬡ Qualileite</div>
+  <div class="masthead-meta">Informativo Semanal do Leite</div>
+  <div class="masthead-edicao">Edição #001 · Mar 2026</div>
+</div>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-tag">📰 Mercado &amp; Gestão</div>
+  <h1>Preço do leite caiu 4% em março — o que fazer agora para não perder margem</h1>
+  <div class="hero-sub">O índice Cepea/Esalq registrou queda consecutiva pelo segundo mês. Entenda o que está causando, o que vem pela frente e as 3 ações que você pode tomar esta semana.</div>
+  <div class="hero-data">Publicado em 10 de março de 2026 · Leitura: 5 minutos</div>
+</div>
+
+<!-- ─── CONTEÚDO PRINCIPAL ─── -->
+<div class="page-wrap">
+
+  <!-- PRÉVIA (visível a todos) -->
+  <div class="preview-section">
+    <span class="section-tag">O que aconteceu</span>
+    <div class="preview-text">
+      <p class="lead">O preço médio pago ao produtor pelo litro de leite caiu 4,2% em março, segundo o índice Cepea/Esalq. É o segundo mês seguido de queda, acumulando 7,8% de redução desde janeiro.</p>
+      <p>O principal motivo é o excesso de oferta no mercado interno: as chuvas de novembro e dezembro melhoraram muito os pastos no Sul e Sudeste, que são as regiões que mais produzem. Com mais leite disponível, os laticínios reduziram o preço pago ao produtor.</p>
+      <p>Ao mesmo tempo, o custo da ração não caiu na mesma proporção. O milho está 3% mais caro que no mesmo período do ano passado, pressionado pela demanda para exportação. Isso significa que a margem do produtor está sendo espremida dos dois lados ao mesmo tempo: menos receita, mesmo custo.</p>
+    </div>
+
+    <!-- BLUR — conteúdo bloqueado visual -->
+    <div class="blur-gate">
+      <p>O cenário para os próximos 60 dias aponta para estabilização, mas não para recuperação rápida. A expectativa dos analistas é que o preço se mantenha neste patamar até maio, quando a seca reduz a oferta nas regiões produtoras...</p>
+    </div>
+  </div>
+
+  <!-- ─── PORTÃO DE CAPTURA ─── -->
+  <div class="gate" id="gate-captura">
+    <div class="gate-icon">🔓</div>
+    <h2>Leia o artigo completo — gratuito</h2>
+    <p>Deixe seu nome e WhatsApp para acessar agora. Você também receberá o informativo toda semana, direto no seu celular.</p>
+    <div class="gate-form">
+      <input type="text" id="campo-nome" placeholder="Seu nome" autocomplete="name" />
+      <input type="tel" id="campo-wpp" placeholder="WhatsApp com DDD — ex: 12 99999-9999" autocomplete="tel" />
+      <button class="btn-liberar" onclick="liberarArtigo()">Ler o artigo completo →</button>
+    </div>
+    <p class="gate-lgpd">📵 Sem spam. Sem grupo. Você recebe apenas o informativo semanal da Qualileite. Pode sair quando quiser.</p>
+  </div>
+
+  <!-- MENSAGEM DE SUCESSO -->
+  <div id="msg-sucesso">
+    <p>✅ <strong>Acesso liberado!</strong> Em instantes você receberá uma mensagem no WhatsApp confirmando sua inscrição no informativo semanal.</p>
+  </div>
+
+  <!-- ─── ARTIGO COMPLETO (aparece após formulário) ─── -->
+  <div id="artigo-completo">
+
+    <div class="article-body">
+
+      <h2>Por que isso importa para a sua propriedade</h2>
+      <p>Uma queda de R$ 0,08 por litro pode parecer pouco. Mas para uma propriedade que entrega 300 litros por dia, isso representa <strong>R$ 720 a menos por mês</strong> — sem nenhuma mudança na sua produção ou nos seus custos.</p>
+      <p>O perigo real não é essa queda específica. É o que acontece quando o produtor não percebe a mudança a tempo e continua operando como se o preço fosse o mesmo. O resultado é um mês de prejuízo descoberto só quando o talão do laticínio chega.</p>
+
+      <div class="box-atencao">
+        <span class="box-label">⚠️ Atenção</span>
+        <p>Se o seu custo de produção está acima de R$ 1,90/litro e o preço recebido caiu para essa faixa, você está no limite. Qualquer imprevisto — um remédio caro, uma cerca para reformar, uma vaca doente — vai gerar prejuízo real.</p>
+        <p>Se você não calcula o custo de produção mensalmente, esse é o momento de começar. Sem esse número, você não sabe se está ganhando ou perdendo.</p>
+      </div>
+
+      <h2>O que vem pela frente</h2>
+      <p>A previsão para os próximos 60 dias é de estabilização, não de recuperação. O mercado de exportação de leite em pó está fraco, o que reduz a pressão da indústria para pagar mais ao produtor. A melhora deve vir apenas a partir de junho/julho, quando a seca reduz a oferta.</p>
+      <p>Para o produtor que planeja bem, a seca é aliada: menos oferta no mercado significa preço mais alto. Mas só aproveita quem tem forragem estocada e não precisa reduzir o rebanho por falta de comida.</p>
+
+      <div class="box-destaque">
+        <span class="box-label">💡 Contexto importante</span>
+        <p>O Brasil exporta cerca de 3% da sua produção de leite. Isso significa que o preço interno é dominado pelo mercado doméstico. Quando os laticínios estão com os tanques cheios, o preço cai. Quando a oferta cai (seca, entressafra), o preço sobe. Esse ciclo é previsível — e pode ser planejado.</p>
+      </div>
+
+      <!-- AÇÕES PRÁTICAS -->
+      <div class="acoes-box">
+        <span class="acoes-label">✅ O que fazer amanhã de manhã</span>
+        <h3>3 ações para proteger sua margem esta semana</h3>
+
+        <div class="acao-item">
+          <div class="acao-num">1</div>
+          <div class="acao-texto"><strong>Calcule seu custo de produção atual.</strong> Some o que gastou com ração, sal, medicamentos e mão de obra no mês passado. Divida pelo total de litros entregues. Se o número estiver acima de R$ 1,85/litro, você precisa agir agora — não em junho.</div>
+        </div>
+
+        <div class="acao-item">
+          <div class="acao-num">2</div>
+          <div class="acao-texto"><strong>Reveja o fornecimento de ração das vacas de baixa produção.</strong> Vacas produzindo menos de 10 litros/dia não devem receber ração concentrada com o preço do leite neste nível. Pasto de qualidade é suficiente para elas — e libera a ração para as vacas que mais produzem.</div>
+        </div>
+
+        <div class="acao-item">
+          <div class="acao-num">3</div>
+          <div class="acao-texto"><strong>Planeje agora a forragem da seca.</strong> Se as chuvas ainda estão boas na sua região, este é o último momento para plantar milho para silagem ou fechar um piquete para diferimento. Quem planta agora não sofre em julho.</div>
+        </div>
+      </div>
+
+      <!-- PULO DO GATO -->
+      <div class="pulo-gato">
+        <span class="pg-label">💎 O pulo do gato — o que quase ninguém faz</span>
+        <p>Quando o preço do leite cai, a reação mais comum é cortar custo de ração. O problema é que cortar ração das vacas de alta produção reduz a produção no mês seguinte — e o rombo fica maior, não menor.</p>
+        <p><strong>A estratégia correta é o inverso:</strong> cortar ração das vacas de baixa produção (que consomem sem compensar) e manter ou aumentar para as vacas de alto potencial. Você reduz custo total sem perder receita. Isso exige saber a produção individual de cada vaca — que é exatamente o que a planilha de controle individual registra.</p>
+        <p>Além disso: produtores que aproveitam a queda de preço para <strong>comprar ração em maior quantidade</strong> (quando o milho ainda não subiu) conseguem travar um custo menor para os próximos meses. Compra de insumos é estratégia, não rotina.</p>
+      </div>
+
+      <!-- PRÓXIMA EDIÇÃO -->
+      <div class="proxima">
+        <div class="proxima-icon">📅</div>
+        <div class="proxima-texto">
+          <span class="p-label">Próxima edição — semana que vem</span>
+          <strong>CMT: o teste de R$ 2,00 que pode evitar R$ 2.000 de prejuízo por mês</strong>
+          <p>Como a mastite subclínica está tirando dinheiro da sua fazenda sem você perceber — e o teste simples para detectar antes que vire problema.</p>
+        </div>
+      </div>
+
+      <!-- NOTIFICAÇÃO WPP -->
+      <div class="wpp-notif">
+        <div class="wpp-notif-icon">💬</div>
+        <div class="wpp-notif-texto">
+          <h4>Receba a próxima edição direto no WhatsApp</h4>
+          <p>Toda semana um novo informativo com notícias que impactam a sua propriedade, traduzidas em ações práticas. Você já está na lista — mas se quiser indicar para outro produtor, compartilhe o link desta página.</p>
+          <a class="btn-wpp" href="https://wa.me/55SEUNUMERO?text=Olá%2C+quero+receber+o+informativo+semanal+da+Qualileite" target="_blank">
+            <span>📲</span> Compartilhar com outro produtor
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /article-body -->
+  </div><!-- /artigo-completo -->
+
+  <!-- ─── EDIÇÕES ANTERIORES ─── -->
+  <hr class="sep">
+  <p class="section-titulo">Edições anteriores</p>
+  <div class="edicoes-grid">
+
+    <div class="edicao-card">
+      <span class="edicao-num">Edição #001 · Mar 2026</span>
+      <div class="edicao-titulo">Preço do leite caiu 4% em março — o que fazer agora para não perder margem</div>
+      <div class="edicao-data">10 de março de 2026</div>
+      <div class="edicao-lock">🔓 Acesso gratuito com cadastro</div>
+    </div>
+
+    <!-- MODELO PARA EDIÇÕES FUTURAS — copie e cole este bloco -->
+    <div class="edicao-card" style="opacity:0.45;pointer-events:none">
+      <span class="edicao-num">Edição #002 · Mar 2026</span>
+      <div class="edicao-titulo">Em breve — publicação toda quinta-feira</div>
+      <div class="edicao-data">17 de março de 2026</div>
+      <div class="edicao-lock">🔒 Em breve</div>
+    </div>
+
+    <div class="edicao-card" style="opacity:0.45;pointer-events:none">
+      <span class="edicao-num">Edição #003 · Mar 2026</span>
+      <div class="edicao-titulo">Em breve — publicação toda quinta-feira</div>
+      <div class="edicao-data">24 de março de 2026</div>
+      <div class="edicao-lock">🔒 Em breve</div>
+    </div>
+
+  </div>
+
+</div><!-- /page-wrap -->
+
+<!-- ─── RODAPÉ ─── -->
+<footer>
+  <div class="footer-logo">⬡ Qualileite</div>
+  <p>Informativo Semanal do Leite · Publicado toda quinta-feira<br>
+  Assistência técnica digital em pecuária leiteira · Taubaté, SP<br><br>
+  Para cancelar o recebimento, responda "SAIR" no WhatsApp.</p>
+</footer>
+
+<!-- ─── LÓGICA DO PORTÃO ─── -->
+<script>
+  // ─── Verifica se já acessou antes (salva no localStorage) ───
+  const CHAVE = 'qualileite_acesso_informativo';
+
+  function jaAcessou() {
+    return localStorage.getItem(CHAVE) === 'sim';
+  }
+
+  function marcarAcesso(nome, wpp) {
+    localStorage.setItem(CHAVE, 'sim');
+    localStorage.setItem('qualileite_nome', nome);
+    localStorage.setItem('qualileite_wpp', wpp);
+  }
+
+  // ─── Libera o artigo na tela ───
+  function mostrarArtigo() {
+    document.getElementById('gate-captura').style.display = 'none';
+    document.getElementById('artigo-completo').style.display = 'block';
+    document.getElementById('artigo-completo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ─── Função chamada ao clicar no botão ───
+  function liberarArtigo() {
+    const nome = document.getElementById('campo-nome').value.trim();
+    const wpp  = document.getElementById('campo-wpp').value.trim();
+
+    // Validação básica
+    if (!nome) {
+      alert('Por favor, digite seu nome.');
+      document.getElementById('campo-nome').focus();
+      return;
+    }
+    if (!wpp || wpp.replace(/\D/g, '').length < 10) {
+      alert('Por favor, digite um número de WhatsApp válido com DDD.');
+      document.getElementById('campo-wpp').focus();
+      return;
+    }
+
+    // Salva localmente
+    marcarAcesso(nome, wpp);
+
+    // Exibe mensagem de sucesso
+    document.getElementById('msg-sucesso').style.display = 'block';
+
+    // Libera artigo
+    mostrarArtigo();
+
+    // ─── Abre WhatsApp com mensagem pré-preenchida para VOCÊ (dono do canal) ───
+    // Substitua SEUNUMERO pelo número real com DDI+DDD sem espaços ou traços
+    // Ex: 5512999991234
+    const seuNumero = '55SEUNUMERO'; // ← ALTERE AQUI
+    const numLimpo  = wpp.replace(/\D/g, '');
+    const msg = encodeURIComponent(
+      `📋 *Novo lead — Informativo Qualileite*\n\n` +
+      `👤 Nome: ${nome}\n` +
+      `📱 WhatsApp: ${wpp}\n\n` +
+      `➡️ Adicionar na lista de transmissão do informativo semanal.`
+    );
+    // Abre em nova aba para não tirar o usuário do artigo
+    setTimeout(() => {
+      window.open(`https://wa.me/${seuNumero}?text=${msg}`, '_blank');
+    }, 800);
+  }
+
+  // ─── Se já acessou antes, libera direto sem pedir dados de novo ───
+  window.addEventListener('DOMContentLoaded', () => {
+    if (jaAcessou()) {
+      mostrarArtigo();
+    }
+  });
+</script>
+
+</body>
+</html>
